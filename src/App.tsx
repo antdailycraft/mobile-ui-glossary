@@ -4,6 +4,7 @@ import { NavDrawer } from './components/layout/NavDrawer'
 import { Sidebar } from './components/layout/Sidebar'
 import { TopAppBar } from './components/layout/TopAppBar'
 import { components, contentErrors, getComponent } from './lib/content'
+import { pageInfo } from './lib/pageInfo'
 import { useHashRoute } from './lib/useHashRoute'
 import { useMediaQuery } from './lib/useMediaQuery'
 import { useTheme } from './lib/useTheme'
@@ -25,8 +26,28 @@ export function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = entry ? `${entry.name} · Mobile UI Glossary` : 'Mobile UI Glossary'
-  }, [entry])
+    const page = pageInfo(routeId ? entry : undefined)
+    if (entry && window.location.hash) window.history.replaceState(null, '', page.path + window.location.search)
+    document.title = page.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', page.description)
+    const url = new URL(page.path, 'https://mobileui.aidaon.com').href
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url)
+  }, [entry, routeId])
+
+  useEffect(() => {
+    const followTerm = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const link = event.target instanceof Element ? event.target.closest('a') : null
+      const match = link?.getAttribute('href')?.match(/^\/terms\/([a-z0-9-]+)\/$/)
+      if (match?.[1] && !link?.target && getComponent(match[1])) {
+        event.preventDefault()
+        navigate(match[1])
+      }
+    }
+    document.addEventListener('click', followTerm)
+    return () => document.removeEventListener('click', followTerm)
+  }, [navigate])
 
   // 드로어를 연 채로 창을 넓히면 드로어가 사라지므로, 열림 상태(와 스크롤 잠금)도 함께 해제한다.
   useEffect(() => {

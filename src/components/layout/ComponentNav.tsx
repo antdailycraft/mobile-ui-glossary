@@ -14,7 +14,7 @@ interface Props {
 
 /**
  * 컴포넌트 목록. 데스크톱 사이드바에서도 그대로 재사용할 수 있게 드로어와 분리해 두었다.
- * 각 항목은 해시 링크(<a href="#id">)라서 새 탭 열기·링크 복사 같은 브라우저 기본 동작이 그대로 된다.
+ * 각 항목은 일반 링크라서 새 탭 열기·링크 복사 같은 브라우저 기본 동작이 그대로 된다.
  */
 export function ComponentNav({ items, query, filtering, currentId, onSelect, activeItemRef, listRef }: Props) {
   // 카테고리 제목 id가 드로어·사이드바 사이에서 겹치지 않도록 인스턴스마다 접두어를 둔다.
@@ -38,7 +38,7 @@ export function ComponentNav({ items, query, filtering, currentId, onSelect, act
     return (
       <li key={c.id}>
         <a
-          href={`#${c.id}`}
+          href={`/terms/${c.id}/`}
           ref={active ? activeItemRef : undefined}
           aria-current={active ? 'page' : undefined}
           onClick={onSelect}

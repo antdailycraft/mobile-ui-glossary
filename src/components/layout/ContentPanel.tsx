@@ -63,7 +63,7 @@ export function ContentPanel({ entry }: { entry: ComponentEntry }) {
             {related.map((c) => (
               <li key={c.id}>
                 <a
-                  href={`#${c.id}`}
+                  href={`/terms/${c.id}/`}
                   className="state-layer inline-flex min-h-11 items-center rounded-lg border border-outline px-4 text-label-lg text-on-surface-variant"
                 >
                   {c.name}
